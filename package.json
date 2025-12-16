@@ -1,0 +1,128 @@
+{
+  "name": "recording-app",
+  "version": "1.0.0",
+  "description": "Aplikasi Recording Pembelajaran dengan Electron",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:media\" \"npm run dev:electron\"",
+    "dev:backend": "cd backend && npm start",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:media": "cd backend && npm run media",
+    "dev:electron": "wait-on http://localhost:5173 && electron .",
+    "test:exe": "start test-exe.bat",
+    "build": "npm run build:frontend && npm run build:electron",
+    "build:frontend": "cd frontend && npm run build",
+    "build:electron": "electron-builder --dir",
+    "build:win": "npm run build:frontend && npx electron-builder --win",
+    "build:mac": "npm run build:frontend && npx electron-builder --mac",
+    "build:linux": "npm run build:frontend && npx electron-builder --linux",
+    "build:all": "npm run build:frontend && npx electron-builder -mwl",
+    "build:production": "node build-production.js",
+    "start": "npm run build:frontend && concurrently \"npm run start:backend\" \"npm run start:electron\"",
+    "start:backend": "cd backend && npm start",
+    "start:electron": "wait-on http://localhost:3000 && electron .",
+    "start:dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:electron\"",
+    "dist": "npm run build && electron-builder --publish=never",
+    "pack": "npm run build:frontend && electron-builder --dir",
+    "postinstall": "echo 'Skipping postinstall for production build'"
+  },
+  "keywords": [
+    "electron",
+    "recording",
+    "education",
+    "react"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.13.3",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.recording.app",
+    "productName": "Recording App",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/dist/**/*",
+      "backend/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "frontend/dist/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/uploads",
+        "to": "uploads"
+      },
+      {
+        "from": "backend/config",
+        "to": "config"
+      },
+      {
+        "from": "backend/node_modules",
+        "to": "backend/node_modules"
+      },
+      {
+        "from": "frontend/dist",
+        "to": "frontend/dist"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

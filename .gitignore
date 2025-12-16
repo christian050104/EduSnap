@@ -1,0 +1,32 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# AI Models (too large for git)
+backend/ai-models/*.shard*
+backend/ai-models/*.bin
+backend/ai-models/*.pt
+frontend/public/weights/*.shard*
+frontend/public/weights/*.bin
+frontend/public/weights/*.pt
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

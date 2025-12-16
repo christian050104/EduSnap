@@ -1,0 +1,412 @@
+/* LiveStreamPage.module.css */
+
+.container {
+  display: flex;
+  min-height: 100vh;
+  background: #E9D8FD;
+  font-family: 'Poppins', 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+.mainContent {
+  flex: 1;
+  padding: 32px;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.mainContentMobile {
+  padding: 16px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+.titleMobile {
+  font-size: 24px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #64748b;
+  margin: 4px 0 0 0;
+}
+
+.date {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.dateMobile {
+  display: none;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.statsGridTablet {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.statsGridMobile {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.statsCard {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 4px 24px rgba(143,92,255,0.08);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.statsCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(143,92,255,0.12);
+}
+
+.statsCardMobile {
+  padding: 16px;
+}
+
+.statsCardMobile span {
+  grid-column: span 2;
+}
+
+.statsNumber {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.statsNumberMobile {
+  font-size: 20px;
+}
+
+.statsLabel {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.loadingText {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 24px;
+}
+
+.contentGridTablet {
+  grid-template-columns: 2fr 1fr;
+}
+
+.contentGridMobile {
+  grid-template-columns: 1fr;
+}
+
+.mainCard {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 4px 24px rgba(143,92,255,0.08);
+}
+
+.mainCardMobile {
+  padding: 16px;
+}
+
+.cardTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 16px 0;
+}
+
+.controlsGrid {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.controlsGridMobile {
+  flex-direction: column;
+}
+
+.controlGroup {
+  flex: 1;
+}
+
+.controlLabel {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.controlSelect {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.controlSelect:focus {
+  border-color: #8F5CFF;
+}
+
+.startButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #8F5CFF;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.startButton:hover {
+  background: #6C3FCF;
+  transform: translateY(-1px);
+}
+
+.startButton:disabled {
+  background: #f1f5f9;
+  color: #64748b;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.stopButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.stopButton:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+
+.statusInfo {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.statusText {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.statusValue {
+  color: #22c55e;
+  font-weight: 600;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sidebarCard {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 4px 24px rgba(143,92,255,0.08);
+}
+
+.sidebarCardMobile {
+  padding: 16px;
+}
+
+.sidebarTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.liveIndicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+}
+
+.streamItem {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 8px;
+}
+
+.streamItem:last-child {
+  margin-bottom: 0;
+}
+
+.streamGuru {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 4px;
+}
+
+.streamInfo {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.liveTag {
+  display: inline-block;
+  background: #ef4444;
+  color: #fff;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-top: 4px;
+}
+
+.tipsContent {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.tipItem {
+  margin-bottom: 8px;
+}
+
+.tipItem:last-child {
+  margin-bottom: 0;
+}
+
+.tipTitle {
+  font-weight: 600;
+}
+
+/* Responsive breakpoints */
+@media (max-width: 1024px) {
+  .contentGrid {
+    grid-template-columns: 2fr 1fr;
+  }
+  
+  .statsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .mainContent {
+    padding: 16px;
+  }
+  
+  .title {
+    font-size: 24px;
+  }
+  
+  .date {
+    display: none;
+  }
+  
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .contentGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .controlsGrid {
+    flex-direction: column;
+  }
+  
+  .statsCard {
+    padding: 16px;
+  }
+  
+  .statsNumber {
+    font-size: 20px;
+  }
+  
+  .mainCard {
+    padding: 16px;
+  }
+  
+  .sidebarCard {
+    padding: 16px;
+  }
+}
+
+/* Animation for loading states */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.loading {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Smooth transitions */
+* {
+  transition: all 0.2s ease;
+} 
